@@ -7,7 +7,7 @@ it accepts ArrayList<T> as Source
 **How it works**
 
 first you need place view on your layout file like this
-
+`
 <LinearLayout
         android:orientation="vertical"
         android:layout_width="match_parent"
@@ -20,7 +20,7 @@ first you need place view on your layout file like this
             android:hint="Some Hint"
             />
 </LinearLayout>
-
+`
 where "ge.ndc.ndc.controls" is your package name 
 
 then you can attach Data Source Like that , DisplayMember and ValueMember must be public Fields in your object
