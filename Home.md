@@ -26,6 +26,15 @@ where "ge.ndc.ndc.controls" is your package name
 then you can attach Data Source Like that , DisplayMember and ValueMember must be public Fields in your object
 
 ```java
+
+public class StuffListModel {
+    public int ID;
+    public String FullName;
+}
+```
+
+```java
+
     ArrayList<StuffListModel> DataSource=new ArrayList<StuffListModel>();
 
     StuffListModel item1=new StuffListModel();
