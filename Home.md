@@ -17,8 +17,7 @@ first you need place view on your layout file like this
             `android:layout_width="match_parent"`
             `android:layout_height="wrap_content"`
             `android:inputType="textAutoComplete|textAutoCorrect"`
-            `android:hint="აირჩიეთ სპეციალისტი"`
-            `android:drawableRight="@drawable/right_icon"`
+            `android:hint="Some Hint"`
             `/>`
 `</LinearLayout>`
 
