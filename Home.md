@@ -23,7 +23,7 @@ first you need place view on your layout file like this
 
 where "ge.ndc.ndc.controls" is your package name 
 
-then you can attach Data Source Like that 
+then you can attach Data Source Like that , DisplayMember and ValueMember must be public Fields in your object
 
 `public class StuffListModel {`
     `public int ID;`
