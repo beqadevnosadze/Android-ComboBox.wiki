@@ -7,63 +7,62 @@ it accepts ArrayList<T> as Source
 **How it works**
 
 first you need place view on your layout file like this
-`<LinearLayout
+```xml
+<LinearLayout
         android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">`
-        `<ge.ndc.ndc.controls.ComboBox android:id="@+id/StuffOneCombo"
+        android:layout_height="wrap_content">
+
+        <ge.ndc.ndc.controls.ComboBox android:id="@+id/StuffOneCombo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="textAutoComplete|textAutoCorrect"
             android:hint="Some Hint"
-            />`
-`</LinearLayout>`
+            />
+</LinearLayout>
+```
 where "ge.ndc.ndc.controls" is your package name 
 
 then you can attach Data Source Like that , DisplayMember and ValueMember must be public Fields in your object
 
-`public class StuffListModel {`
-    `public int ID;`
-    `public String Name;`
-`}`
+```java
+    ArrayList<StuffListModel> DataSource=new ArrayList<StuffListModel>();
+
+    StuffListModel item1=new StuffListModel();
+    item1.ID=1;
+    item1.FullName="Some Name";
+
+    StuffListModel item2=new StuffListModel();
+    item1.ID=2;
+    item1.FullName="Some Name two";
+    DataSource.add(item1);
+    DataSource.add(item2);
 
 
+    ComboBox combo=(ComboBox)this.findViewById(R.id.StuffOneCombo);
 
-            `ArrayList<StuffListModel> DataSource=new ArrayList<StuffListModel>();`
-
-            `StuffListModel item1=new StuffListModel();`
-            `item1.ID=1;`
-            `item1.FullName="Some Name";`
-
-            `StuffListModel item2=new StuffListModel();`
-            `item1.ID=2;`
-            `item1.FullName="Some Name two";`
-            `DataSource.add(item1);`
-            `DataSource.add(item2);`
-
-
-            `ComboBox combo=(ComboBox)this.findViewById(R.id.StuffOneCombo);`
-            
-            `combo.SetDataSource(DataSource,"FullName", "ID");`
-            
+    combo.SetDataSource(DataSource,"FullName", "ID");
+```            
 AND set selected value 
 
-            `combo.SetSelectedValue(1);`
+`combo.SetSelectedValue(1);`
 
 also you can set source like this
-
-            `combo.SetDisplayMember("FullName");`
-            `combo.SetValueMember("ID");`
-           ` combo.SetDataSource(DataSource);`
+```java
+combo.SetDisplayMember("FullName");
+combo.SetValueMember("ID");
+combo.SetDataSource(DataSource);
+```
 
 and after user selects item you can get what you need 
-
-`//Returns bound object Ex. StuffListModel  `
-`StuffListModel ob=(StuffListModel)combo.GetSelectedItem();`
-`//gets selected text`
-`GetSelectedText()`
-`//gets Selected Value `
-`GetSelectedValue()`
+```java
+//Returns bound object Ex. StuffListModel
+StuffListModel ob=(StuffListModel)combo.GetSelectedItem();
+//gets selected text
+GetSelectedText()
+//gets Selected Value 
+GetSelectedValue()
+```
 
 when user starts type and deletes some text or leaves text field empty selectedItem,SelectedText,SelectedValue becomes null until user clicks item from dropdown
 
